@@ -1,6 +1,6 @@
 # RealityEngine Contract Snapshot
 
-Generated: `2026-08-30T04:47:20Z`
+Generated: `2026-09-03T19:26:18Z`
 
 This snapshot was produced by `wiki/scripts/generate-contract-snapshot.sh`
 from the canonical contract files at the commits shown below.
@@ -394,8 +394,8 @@ No known deployment blockers remain.
 ## Surface Specification (single master)
 
 Source: `RealityEngine_CI/SURFACE_SPEC.md`  
-Commit: `471a5a6d01be`  
-As of:  `2026-08-29 19:09:55 -0700`
+Commit: `50688ab41db4`  
+As of:  `2026-09-03 12:19:43 -0700`
 
 ```
 # RealityEngine Canonical Surface Specification
@@ -552,7 +552,7 @@ Default ports: Scala 5001 · CPP 5301 · LSP 5601
 | GET | `/api/engine/stats` | ✓ | ✓ | ✓ |
 | GET | `/api/engine/active` | ✓ | ✓ | ✓ |
 | GET | `/api/engine/history` | ✓ | ✓ | ✓ |
-| GET | `/api/engine/orev-history` | ✓ | ✓ | ✓ |
+| GET | `/api/engine/osre-history` | ✓ | ✓ | ✓ |
 | GET | `/api/engine/isre-history` | ✓ | ✓ | ✓ |
 | POST | `/api/engine/process` | ✓ | ✓ | ✓ |
 | POST | `/api/engine/reset` | ✓ | ✓ | ✓ |
@@ -581,10 +581,10 @@ from step n-1:
 
 ```
 ISRE(1) = ISRESeed(1)
-ISRE(n) = mergeBatch( ISRESeed(n), arbiter(OREV(n-1)) )
+ISRE(n) = mergeBatch( ISRESeed(n), arbiter(OSRE(n-1)) )
 
 ISRE-History = {ISRE(1) … ISRE(n)}
-OREV-History = {OREV(1) … OREV(n-1)}
+OSRE-History = {OSRE(1) … OSRE(n-1)}
 ```
 
 **`ISRESeed(n)` is composed, not supplied.** It is the merge of the `n`-th
@@ -606,7 +606,7 @@ the claim the multi-engine deployment rests on, and neither history is
 observable from a single-step response — two engines can agree at every step
 examined in isolation and still be on different trajectories.
 
-**OREV(n)** — the output reality event vector: the resolved output-cell writes
+**OSRE(n)** — the output reality event vector: the resolved output-cell writes
 committed by the corpus at step n. Observed at the commit, which is the only
 instant the corpus's output for the step exists as a single-valued vector.
 
@@ -653,7 +653,7 @@ returned from there. Both default to the whole history, which is capped at 1024
 entries and cleared by `POST /api/reset`.
 
 Regions are not compared. They are an abstraction laid across the input space
-reality vector: it is the vector that must be equivalent, and region
+Reality Event: it is the vector that must be equivalent, and region
 equivalence follows from it.
 
 ### Machines
@@ -734,7 +734,7 @@ the engines had actually done. An unactionable verdict on every run, which
 masked the real content of #162 for as long as that issue was open.
 
 Implemented in `reality.cpp` (`std::sort` after the machineResults walk),
-`PerceptualSpaceSimulator.scala` (`sortBy`), and `reality-service.lisp`
+`PerceptualSpaceRuntime.scala` (`sortBy`), and `reality-service.lisp`
 (`sort-active-regions`, replacing an `nreverse` that only undid push order and
 carried no meaning).
 
@@ -818,7 +818,7 @@ what the cross-runtime parity stage was reporting as engine divergence.
 |-----|---------|------|-------|
 | `stepNumber` | ✓ | ✓ | |
 | `timestamp` | ✓ | ✓ | |
-| `perceptualSpace` | ✓ | ✓ | **Always present.** The reality vector after the step — the reason the response exists. |
+| `perceptualSpace` | ✓ | ✓ | **Always present.** The Reality Event after the step — the reason the response exists. |
 | `perceptualSpaceIsDebugProjection` | ✓ | ✓ | |
 | `activeRegions` | ✓ | ✓ | |
 | `mergeBatch` | ✓ | ✓ | |
@@ -1165,7 +1165,7 @@ HTTP status: `200` (all resolved) · `207` (mixed) · `400` (all unmapped).
 {
   "bridgeId":               "carekit-ios-bridge",
   "enabled":                true,
-  "defaultSourceMappingId": "carekit-activity",
+  "defaultSourceMappingId": "carekit-task",
   "tokenConfigured":        false,
   "nativeAppRequired":      true,
   "nativeWorkOutsideRepo":  true,

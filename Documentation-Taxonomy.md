@@ -27,7 +27,8 @@ Edits require updating all consumers in the same change set.
 
 | File | Owns |
 |---|---|
-| [`RealityEngine_CPP/SURFACE_SPEC.md`](https://github.com/jateeter/RealityEngine_CPP/blob/main/SURFACE_SPEC.md) *(canonical; byte-identical copies in LSP, Scala, Manager)* | RE/PE HTTP surface — all routes, shapes, and streaming contracts |
+| [`RealityEngine_CI/SURFACE_SPEC.md`](https://github.com/jateeter/RealityEngine_CI/blob/main/SURFACE_SPEC.md) *(master; CPP, LSP, Scala and Manager hold pointers)* | RE/PE HTTP surface — all routes, shapes, and streaming contracts |
+| [`RealityEngine_CI/docs/EXTERNAL_INTEGRATION_CONTRACT.md`](https://github.com/jateeter/RealityEngine_CI/blob/main/docs/EXTERNAL_INTEGRATION_CONTRACT.md) | What an external system must obey to contribute perceptual facts — projection authority, activation, governance ownership, the evidence chain, the verification ladder |
 | [`RealityEngine_CI/DEPLOYMENT_CONTRACT.md`](https://github.com/jateeter/RealityEngine_CI/blob/main/DEPLOYMENT_CONTRACT.md) | Port bands, runtime pairs, Docker endpoints, env names, normative rules |
 | [`RealityEngine_CI/INTEGRATED_SPECIFICATION.md`](https://github.com/jateeter/RealityEngine_CI/blob/main/INTEGRATED_SPECIFICATION.md) | Cross-repo audit, full deployment gate table, validation snapshot, roadmap phases |
 | [`RealityEngine_CI/wiki/Deployable-System-Documentation.md`](Deployable-System-Documentation) | Authority model — links canonical files to wiki; gate status note |
@@ -108,11 +109,13 @@ authentication, mapping configuration, payload shapes, and known limitations.
 
 | File | System |
 |---|---|
-| [`RealityEngine_CI/docs/INTEGRATION_ARCHITECTURE.md`](https://github.com/jateeter/RealityEngine_CI/blob/main/docs/INTEGRATION_ARCHITECTURE.md) | Integration layer overview (all providers) |
-| [`RealityEngine_CPP/docs/INTEGRATION_ARCHITECTURE.md`](https://github.com/jateeter/RealityEngine_CPP/blob/main/docs/INTEGRATION_ARCHITECTURE.md) | CPP integration architecture |
+| [`RealityEngine_CI/docs/INTEGRATION_ARCHITECTURE.md`](https://github.com/jateeter/RealityEngine_CI/blob/main/docs/INTEGRATION_ARCHITECTURE.md) *(master; CPP, LSP and the Scala PE hold pointers)* | Integration layer overview — registry, source mapper, dispatcher, ledger, completion ingest, MCP gateway, provider adapters |
+| [`RealityEngine_CI/docs/OLLAMA_INTEGRATION.md`](https://github.com/jateeter/RealityEngine_CI/blob/main/docs/OLLAMA_INTEGRATION.md) | Ollama — the **MCP** pattern; canonical model default and precedence, `local-ai` regression stage |
+| [`RealityEngine_CPP/docs/CAREKIT_BRIDGE.md`](https://github.com/jateeter/RealityEngine_CPP/blob/main/docs/CAREKIT_BRIDGE.md) | CareKit device bridge — mappings, ingest, rung 2 (no native app exists) |
 | [`RealityEngine_CPP/docs/HEALTHKIT_SPEZI_BRIDGE.md`](https://github.com/jateeter/RealityEngine_CPP/blob/main/docs/HEALTHKIT_SPEZI_BRIDGE.md) | HealthKit / Apple Spezi bridge (CPP) |
 | [`RealityEngine_CPP/docs/LOCAL_AI_INTEGRATION.md`](https://github.com/jateeter/RealityEngine_CPP/blob/main/docs/LOCAL_AI_INTEGRATION.md) | localAI / Ollama integration (CPP) |
-| [`RealityEngine_CPP/docs/MQTT_YUMA_DEMONSTRATION.md`](https://github.com/jateeter/RealityEngine_CPP/blob/main/docs/MQTT_YUMA_DEMONSTRATION.md) | MQTT bridge — Yuma agriculture demonstration |
+| [`RealityEngine_CPP/docs/MQTT_YUMA_DEMONSTRATION.md`](https://github.com/jateeter/RealityEngine_CPP/blob/main/docs/MQTT_YUMA_DEMONSTRATION.md) | MQTT bridge — Yuma agriculture demonstration; worked instance of `EXTERNAL_INTEGRATION_CONTRACT.md` at rung 4 |
+| [`RealityEngine_CI/docs/OPENCLAW_INTEGRATION.md`](https://github.com/jateeter/RealityEngine_CI/blob/main/docs/OPENCLAW_INTEGRATION.md) | OpenClaw — the **ACP** pattern; agent dispatch and completion, worked instance of `EXTERNAL_INTEGRATION_CONTRACT.md` at rung 3 |
 | [`RealityEngine_Scala/perception-engine/docs/HEALTHKIT_SPEZI_BRIDGE.md`](https://github.com/jateeter/RealityEngine_Scala/blob/main/perception-engine/docs/HEALTHKIT_SPEZI_BRIDGE.md) | HealthKit / Apple Spezi bridge (Scala) |
 | [`RealityEngine_LSP/docs/HEALTHKIT_SPEZI_BRIDGE.md`](https://github.com/jateeter/RealityEngine_LSP/blob/main/docs/HEALTHKIT_SPEZI_BRIDGE.md) | HealthKit / Apple Spezi bridge (LSP) |
 | [`RealityEngine_LSP/docs/INTEGRATION_ARCHITECTURE.md`](https://github.com/jateeter/RealityEngine_LSP/blob/main/docs/INTEGRATION_ARCHITECTURE.md) | LSP integration architecture |
